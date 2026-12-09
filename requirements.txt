@@ -1,6 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
+torchvision==0.17.2+cpu
 streamlit==1.66.0
-torch
-torchvision
 mediapipe
 opencv-python-headless
 numpy<2
