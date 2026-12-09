@@ -153,10 +153,10 @@ with tab_image:
                     draw_face_overlay(image_bgr, face.bbox, is_smile, prob)
                     
                 with col2:
-                    st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تشخیص", use_container_width=True)
+                    st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
                     
                 if use_gradcam:
-                    st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM", use_container_width=True)
+                    st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB))
                 
                 st.json({"faces_detected": len(faces), "is_smiling": is_smile, "confidence": round(float(prob), 4)})
             else:
@@ -199,8 +199,8 @@ with tab_webcam:
                 is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
                 draw_face_overlay(image_bgr, face.bbox, is_smile, prob)
                 
-            st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تحلیل", use_container_width=True)
-            st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM", use_container_width=True)
+            st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تحلیل")
+            st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM")
             
             if is_smile:
                 st.balloons() 
