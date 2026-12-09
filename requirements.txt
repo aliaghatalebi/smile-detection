@@ -13,4 +13,5 @@ pyyaml
 scikit-learn
 tqdm
 protobuf==4.25.9
+timm
 -e .
