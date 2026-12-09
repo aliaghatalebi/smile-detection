@@ -32,7 +32,6 @@ CLASS_NAMES = ("non_smile", "smile")
 MANIFEST_NAME = "manifest.csv"
 
 
-# ------------------------------------------------------------------ image I/O
 def read_image(path: Path) -> np.ndarray | None:
     """Unicode-safe imread (cv2.imread fails on non-ASCII paths on Windows)."""
     data = np.fromfile(str(path), dtype=np.uint8)
@@ -46,12 +45,11 @@ def write_image(path: Path, image: np.ndarray) -> None:
     buf.tofile(str(path))
 
 
-# -------------------------------------------------------------------- parsing
 @dataclass(frozen=True)
 class GenkiSample:
     image_path: Path
-    label: int                      # 1 = smile, 0 = non-smile
-    yaw: float | None = None        # head pose (radians), useful for later analysis
+    label: int                     
+    yaw: float | None = None        
     pitch: float | None = None
     roll: float | None = None
 
@@ -95,7 +93,6 @@ def parse_genki4k(raw_dir: Path) -> list[GenkiSample]:
     return samples
 
 
-# ----------------------------------------------------------------- preprocess
 def prepare_dataset(
     raw_dir: Path,
     out_dir: Path,
@@ -115,7 +112,7 @@ def prepare_dataset(
     config = AlignerConfig(
         output_size=output_size,
         static_image_mode=True,
-        max_faces=3,                         # pick the largest face if several are found
+        max_faces=3,                        
         haar_fallback=True,
         center_fallback=not drop_failed,
         align=align,
@@ -202,7 +199,6 @@ def _save_preview(pairs: list[tuple[np.ndarray, np.ndarray]], path: Path, tile: 
     write_image(path, np.vstack(rows))
 
 
-# --------------------------------------------------------------- torch Dataset
 class SmileDataset(Dataset):
     """Reads the processed manifest and serves (image_tensor, label) pairs."""
 
@@ -236,7 +232,6 @@ class SmileDataset(Dataset):
         return {CLASS_NAMES[0]: len(self) - positives, CLASS_NAMES[1]: positives}
 
 
-# ------------------------------------------------------------------------ CLI
 def main() -> None:
     parser = argparse.ArgumentParser(description="Crop & align GENKI-4K faces and build a split manifest.")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw/GENKI-4K"))

@@ -11,7 +11,7 @@ from tqdm import tqdm
 from smile_detection.training.metrics import compute_metrics
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt  
 
 logger = logging.getLogger(__name__)
 

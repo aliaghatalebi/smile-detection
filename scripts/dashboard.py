@@ -16,7 +16,7 @@ from smile_detection.inference.overlay import draw_face_overlay
 src_dir = str(Path(__file__).resolve().parents[1] / "src")
 if src_dir not in sys.path:
     sys.path.insert(0, src_dir)
-    
+
 st.set_page_config(page_title="Smile Analytics Pro", page_icon="😊", layout="wide")
 
 st.markdown("""
@@ -179,3 +179,34 @@ with tab_about:
     **منابع:**
     - [The MPLab GENKI-4K Dataset](http://mplab.ucsd.edu)
     """)
+    
+with tab_webcam:
+    st.subheader("تشخیص زنده لبخند با وب‌کم")
+    st.write("روی دکمه زیر کلیک کنید تا عکس بگیرید. مدل بلافاصله حالت چهره شما را تحلیل می‌کند.")
+    
+    img_file_buffer = st.camera_input("دوربین")
+    
+    if img_file_buffer is not None:
+        bytes_data = img_file_buffer.getvalue()
+        image_bgr = cv2.imdecode(np.frombuffer(bytes_data, np.uint8), cv2.IMREAD_COLOR)
+        
+        predictor = SmilePredictor(checkpoint_path)
+        aligner = FaceAligner(AlignerConfig(static_image_mode=True, center_fallback=False))
+        
+        faces = aligner.process(image_bgr)
+        if faces:
+            for face in faces:
+                is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
+                draw_face_overlay(image_bgr, face.bbox, is_smile, prob)
+                
+            st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تحلیل", use_container_width=True)
+            st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM", use_container_width=True)
+            
+            if is_smile:
+                st.balloons() 
+                st.success("شما لبخند زده‌اید! 😊")
+            else:
+                st.warning("حالت عادی تشخیص داده شد. 😐")
+        else:
+            st.error("چهره‌ای پیدا نشد. لطفاً به دوربین نگاه کنید.")
+        aligner.close()
