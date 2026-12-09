@@ -13,11 +13,11 @@ class GradCAM:
         target_layer.register_forward_hook(self.save_activation)
         target_layer.register_full_backward_hook(self.save_gradient)
 
-    def save_activation(self, module, input, output):
-        self.activations = output
+    def save_activation(self, module, input, output):        # استفاده از clone() برای جلوگیری از تداخل با عملیات in-place در مدل‌هایی مثل MobileNet
+        self.activations = output.clone()
 
     def save_gradient(self, module, grad_input, grad_output):
-        self.gradients = grad_output[0]
+        self.gradients = grad_output[0].clone()
 
     def generate(self, input_tensor, original_image):
         self.model.zero_grad()
