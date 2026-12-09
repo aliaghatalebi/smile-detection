@@ -191,7 +191,7 @@ with tab_webcam:
     
     img_file_buffer = st.camera_input("دوربین")
     
-        if img_file_buffer is not None:
+    if img_file_buffer is not None:
         bytes_data = img_file_buffer.getvalue()
         image_bgr = cv2.imdecode(np.frombuffer(bytes_data, np.uint8), cv2.IMREAD_COLOR)
         
