@@ -22,7 +22,7 @@ class SmilePredictor:
             if hasattr(module, 'inplace') and module.inplace:
                 module.inplace = False
 
-        self.threshold = 0.65
+        self.threshold = 0.50
         size = self.ckpt["config"]["data"]["image_size"]
         self.transform = transforms.Compose([
             transforms.Resize((size, size)),

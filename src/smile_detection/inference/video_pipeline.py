@@ -14,7 +14,7 @@ def run_video(source: str | int, predictor: SmilePredictor, output_path: Path | 
         return
 
     aligner = FaceAligner(AlignerConfig(static_image_mode=False, center_fallback=False))
-    smoother = EMASmoother(alpha=0.4)
+    smoother = EMASmoother(alpha=0.7)
     
     writer = None
     if output_path:
