@@ -1,0 +1,14 @@
+streamlit
+torch
+torchvision
+mediapipe
+opencv-python-headless
+numpy<2
+pandas
+matplotlib
+Pillow
+pyyaml
+scikit-learn
+tqdm
+protobuf<5
+-e .
