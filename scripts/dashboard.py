@@ -36,7 +36,7 @@ use_gradcam = st.sidebar.checkbox("فعال‌سازی Grad-CAM (نقشه حرا
 model_choice = st.sidebar.selectbox("انتخاب مدل", ["custom_cnn", "mobilenetv3"])
 checkpoint_path = f"outputs/checkpoints/{model_choice}/best.pt"
 
-tab_video, tab_image, tab_about = st.tabs(["🎥 پردازش ویدیو", "🖼️ تحلیل عکس", "ℹ️ درباره پروژه"])
+tab_video, tab_webcam, tab_image, tab_about = st.tabs(["🎥 پردازش ویدیو", "📸 وب‌کم زنده", "🖼️ تحلیل عکس", "ℹ️ درباره پروژه"])
 
 with tab_video:
     uploaded_file = st.file_uploader("یک ویدیو آپلود کنید (mp4, avi, mov)", type=["mp4", "avi", "mov"])
@@ -179,7 +179,7 @@ with tab_about:
     **منابع:**
     - [The MPLab GENKI-4K Dataset](http://mplab.ucsd.edu)
     """)
-    
+
 with tab_webcam:
     st.subheader("تشخیص زنده لبخند با وب‌کم")
     st.write("روی دکمه زیر کلیک کنید تا عکس بگیرید. مدل بلافاصله حالت چهره شما را تحلیل می‌کند.")
