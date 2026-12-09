@@ -5,12 +5,18 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
+import sys
+from pathlib import Path
 
 from smile_detection.vision.face_aligner import FaceAligner, AlignerConfig
 from smile_detection.inference.predictor import SmilePredictor
 from smile_detection.inference.temporal_smoother import EMASmoother
 from smile_detection.inference.overlay import draw_face_overlay
 
+src_dir = str(Path(__file__).resolve().parents[1] / "src")
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+    
 st.set_page_config(page_title="Smile Analytics Pro", page_icon="😊", layout="wide")
 
 st.markdown("""
