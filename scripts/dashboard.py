@@ -139,7 +139,7 @@ with tab_image:
         
         col1, col2 = st.columns(2)
         with col1:
-            st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="تصویر اصلی", use_container_width=True)
+            st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="تصویر اصلی", width="stretch")
             
         if st.button("تحلیل عکس", key="btn_image"):
             predictor = SmilePredictor(checkpoint_path)
