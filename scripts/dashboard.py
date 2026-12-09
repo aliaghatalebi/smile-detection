@@ -149,14 +149,19 @@ with tab_image:
             faces = aligner.process(image_bgr)
             if faces:
                 for face in faces:
-                    is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
+                    if use_gradcam:
+                        is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
+                    else:
+                        is_smile, prob = predictor.predict(face.image)
+                        cam_img = None
+                        
                     draw_face_overlay(image_bgr, face.bbox, is_smile, prob)
                     
                 with col2:
-                    st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
+                    st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تشخیص")
                     
-                if use_gradcam:
-                    st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB))
+                if use_gradcam and cam_img is not None:
+                    st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM")
                 
                 st.json({"faces_detected": len(faces), "is_smiling": is_smile, "confidence": round(float(prob), 4)})
             else:
@@ -186,21 +191,29 @@ with tab_webcam:
     
     img_file_buffer = st.camera_input("دوربین")
     
-    if img_file_buffer is not None:
+        if img_file_buffer is not None:
         bytes_data = img_file_buffer.getvalue()
         image_bgr = cv2.imdecode(np.frombuffer(bytes_data, np.uint8), cv2.IMREAD_COLOR)
         
         predictor = SmilePredictor(checkpoint_path)
+        predictor.threshold = threshold
         aligner = FaceAligner(AlignerConfig(static_image_mode=True, center_fallback=False))
         
         faces = aligner.process(image_bgr)
         if faces:
             for face in faces:
-                is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
+                if use_gradcam:
+                    is_smile, prob, cam_img = predictor.predict_with_cam(face.image)
+                else:
+                    is_smile, prob = predictor.predict(face.image)
+                    cam_img = None
+                    
                 draw_face_overlay(image_bgr, face.bbox, is_smile, prob)
                 
             st.image(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB), caption="نتیجه تحلیل")
-            st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM")
+            
+            if use_gradcam and cam_img is not None:
+                st.image(cv2.cvtColor(cam_img, cv2.COLOR_BGR2RGB), caption="نقشه حرارتی Grad-CAM")
             
             if is_smile:
                 st.balloons() 
