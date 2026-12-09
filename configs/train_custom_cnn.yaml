@@ -1,0 +1,5 @@
+run_name: custom_cnn
+seed: 42
+data: {processed_dir: data/processed, image_size: 128, batch_size: 32, num_workers: 4}
+model: {name: custom_cnn, dropout: 0.4}
+train: {epochs: 40, lr: 0.002, weight_decay: 0.01, label_smoothing: 0.05, patience: 10, amp: true}

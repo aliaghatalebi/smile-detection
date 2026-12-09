@@ -1,0 +1,14 @@
+pyproject.toml
+src/smile_detection/__init__.py
+src/smile_detection.egg-info/PKG-INFO
+src/smile_detection.egg-info/SOURCES.txt
+src/smile_detection.egg-info/dependency_links.txt
+src/smile_detection.egg-info/top_level.txt
+src/smile_detection/data/__init__.py
+src/smile_detection/data/dataset.py
+src/smile_detection/evaluation/__init__.py
+src/smile_detection/inference/__init__.py
+src/smile_detection/models/__init__.py
+src/smile_detection/training/__init__.py
+src/smile_detection/vision/__init__.py
+src/smile_detection/vision/face_aligner.py
