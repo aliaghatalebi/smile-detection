@@ -16,6 +16,10 @@ class SmilePredictor:
         self.model, self.ckpt = load_checkpoint(checkpoint_path, self.device)
         self.model.to(self.device)
         self.model.eval()
+
+        for module in self.model.modules():
+            if hasattr(module, 'inplace') and module.inplace:
+                module.inplace = False
         
         self.threshold = 0.65
         size = self.ckpt["config"]["data"]["image_size"]
