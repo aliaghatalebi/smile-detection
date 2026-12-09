@@ -2,7 +2,7 @@
 torch==2.2.2+cpu
 torchvision==0.17.2+cpu
 streamlit==1.34.0
-mediapipe
+mediapipe==0.10.21
 opencv-python-headless
 numpy<2
 pandas
